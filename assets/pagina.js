@@ -455,9 +455,16 @@
     if (!v || typeof window.fbq !== "function") return;
     var feitos = {};
     function marca(nome) { if (feitos[nome]) return; feitos[nome] = 1; try { window.fbq("trackCustom", nome); } catch (e) {} }
-    v.addEventListener("play", function () { marca("VSL_Play"); });
+    var som = document.getElementById("vsl-som");
+    function ligarSom() {
+      v.muted = false; v.loop = false; v.currentTime = 0; v.play();
+      if (som) som.style.display = "none";
+      marca("VSL_Play");
+    }
+    if (som) som.addEventListener("click", ligarSom);
+    v.addEventListener("volumechange", function () { if (!v.muted) { v.loop = false; if (som) som.style.display = "none"; marca("VSL_Play"); } });
     v.addEventListener("timeupdate", function () {
-      if (!v.duration) return;
+      if (!v.duration || v.muted) return;
       var p = v.currentTime / v.duration;
       if (p >= 0.25) marca("VSL_25");
       if (p >= 0.5) marca("VSL_50");
