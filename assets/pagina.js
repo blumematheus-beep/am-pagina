@@ -45,7 +45,7 @@
           alert("Falta colocar o seu link de afiliado.\nAbra o index.html e troque o link em TROQUE AQUI 2.");
           return;
         }
-        if (typeof window.fbq === "function") { try { window.fbq("track", "InitiateCheckout", { value: 397, currency: "BRL", content_name: "Agency Machine" }); } catch (e) {} }
+        if (typeof window.fbq === "function") { try { window.fbq("trackCustom", "ClicouComprar", { value: 397, currency: "BRL", content_name: "Agency Machine" }); } catch (e) {} }
       });
     });
     var nao = linkFinal(C.linkDoNao);
