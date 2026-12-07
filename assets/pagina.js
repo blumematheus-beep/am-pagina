@@ -473,7 +473,27 @@
     v.addEventListener("ended", function () { marca("VSL_100"); });
   }
 
+  /* ---------- Vídeo carrega depois da página (o texto e o botão chegam primeiro) ---------- */
+  function videoDepois() {
+    var v = document.getElementById("vsl");
+    if (!v) return;
+    var s = v.querySelector("source[data-src]");
+    if (!s) return;
+    var feito = false;
+    function vai() {
+      if (feito) return; feito = true;
+      s.src = s.getAttribute("data-src");
+      v.preload = "auto";
+      v.load();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    if (document.readyState === "complete") setTimeout(vai, 300);
+    else window.addEventListener("load", function () { setTimeout(vai, 300); });
+    ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (ev) { window.addEventListener(ev, vai, { once: true, passive: true }); });
+  }
+
   function iniciar() {
+    videoDepois();
     eventosDoVideo();
     ligarBotoes();
     ofertaFechada();

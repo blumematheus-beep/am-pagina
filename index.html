@@ -10,6 +10,10 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/vsl-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fontes/manrope-400-800-0f1ef321.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/funnel-700-cd721fee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://connect.facebook.net">
 <link rel="stylesheet" href="assets/estilo.css">
 
 <!-- ================================================================== -->
@@ -59,7 +63,7 @@ fbq('track','ViewContent',{content_name:'Agency Machine',content_category:'pagin
 <!-- Vídeo deitado (16:9)? Mude videoHorizontal para true no topo.       -->
 <!-- ================================================================== -->
 <div class="vsl-moldura" aria-label="Vídeo de vendas">
-  <video id="vsl" controls autoplay muted loop playsinline preload="metadata" poster="assets/vsl-poster.jpg" style="object-fit:cover;background:#000"><source src="assets/vsl.mp4" type="video/mp4"></video>
+  <video id="vsl" controls muted loop playsinline preload="none" poster="assets/vsl-poster.jpg" style="object-fit:cover;background:#000"><source data-src="assets/vsl.mp4" type="video/mp4"></video>
   <button id="vsl-som" type="button" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:16px 22px;border:0;border-radius:999px;background:#ff5a1f;color:#fff;font:700 17px/1.2 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer;white-space:nowrap">&#128266; Toque para ouvir</button>
 </div>
 <!-- FIM DO TROQUE AQUI 1 -->
