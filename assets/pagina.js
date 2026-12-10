@@ -57,6 +57,16 @@
       if (C.plataforma) s.textContent = "Compra segura pela " + C.plataforma;
       else { var li = s.closest("li"); if (li) li.style.display = "none"; }
     });
+    /* Preço junto de cada botão de compra (fora da seção que já mostra o preço) */
+    document.querySelectorAll("[data-checkout]").forEach(function (a) {
+      var sec = a.closest("section") || document.body;
+      if (sec.textContent.indexOf("38,68") !== -1) return;
+      if (a.nextElementSibling && a.nextElementSibling.classList.contains("preco-linha")) return;
+      var d = document.createElement("div");
+      d.className = "preco-linha";
+      d.innerHTML = '<strong>R$ 397 à vista no Pix ou 12x de R$ 38,68</strong><small>No checkout, o Pix fica logo abaixo do cartão.</small>';
+      a.insertAdjacentElement("afterend", d);
+    });
     if (C.videoHorizontal) document.querySelectorAll(".vsl-moldura").forEach(function (v) { v.classList.add("vsl-moldura--horizontal"); });
   }
 

@@ -33,3 +33,5 @@ dialog.eq-modal:not([open]){display:none}
 
 /* Modo "fechada até o pitch" (abrirOfertaNoSegundo > 0) */
 html[data-aberta=false] main>section:not(#topo),html[data-aberta=false] footer.rodape{display:none}
+
+.preco-linha{display:block;width:100%;margin:.75rem auto 0;text-align:center;font-size:.875rem;line-height:1.45;opacity:.92;max-width:34rem}.preco-linha strong{font-weight:700}.preco-linha small{display:block;font-size:.75rem;opacity:.75;margin-top:.25rem}
